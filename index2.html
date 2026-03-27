@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzeria la Doña</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        body {
+            background-image: url('imagenes pizza/FONDO MADERA.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+
+<body class="text-center">
+
+    <h1 style="font-size: 4rem; margin: 50px 0 10px;">Pizzeria Malaga</h1>
+
+    <div class="descripcion mb-40" style="opacity: 0.9;">
+        Bienvenido a nuestra pizzería. Aquí encontrarás una amplia variedad de pizzas artesanales.
+        <br>¡Explora nuestros sabores y encuentra la pizza perfecta para ti!
+    </div>
+
+    <div class="main-container" style="display: flex; gap: 40px; align-items: stretch;">
+        <!-- Sección Menú -->
+        <div class="caja-menu" style="flex: 2;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 40px;">Nuestras Pizzas</h2>
+            <!-- Pizza 1 -->
+            <div class="pizza-item">
+                <img src="imagenes pizza/pizza-de-peperoni.webp" alt="Pizza" width="300" height="200" class="pizza-img">
+                <div class="pizza-info">
+                    <b style="font-size: 1.8rem;">Jamón y Queso</b>
+                    <span class="price-tag">Precio: $23.000</span>
+                    Cantidad: <input type="number" class="cantidad-pizza" value="0" min="0" oninput="calcularTotal()">
+                </div>
+            </div>
+
+            <!-- Pizza 2 -->
+            <div class="pizza-item">
+                <img src="imagenes pizza/hawaiana.webp" alt="Pizza" width="300" height="200" class="pizza-img">
+                <div class="pizza-info">
+                    <b style="font-size: 1.8rem;">Hawaiana</b>
+                    <span class="price-tag">Precio: $27.000</span>
+                    Cantidad: <input type="number" class="cantidad-pizza" value="0" min="0" oninput="calcularTotal()">
+                </div>
+            </div>
+
+            <!-- Pizza 3 -->
+            <div class="pizza-item">
+                <img src="imagenes pizza/criolla.webp" alt="Pizza" width="300" height="200" class="pizza-img">
+                <div class="pizza-info">
+                    <b style="font-size: 1.8rem;">Criolla</b>
+                    <span class="price-tag">Precio: $29.000</span>
+                    Cantidad: <input type="number" class="cantidad-pizza" value="0" min="0" oninput="calcularTotal()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Cartel Publicitario -->
+        <div
+            style="flex: 0.8; background-color: rgba(173, 216, 230, 0.9); padding: 20px; border-radius: 20px; align-self: center; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
+            <h3 style="color: #333; margin-bottom: 15px;">¡OFERTA DEL DÍA!</h3>
+            <img src="imagenes pizza/IMAGEN VERTICAL PROMO.png" alt="Promo" style="width: 100%; border-radius: 10px;">
+        </div>
+    </div>
+
+    <div class="mt-20" style="font-size: 2.2rem; font-weight: bold; text-shadow: 2px 2px 5px rgba(0,0,0,0.7);">
+        Total: $<span id="total-valor">0</span>
+    </div>
+
+    <div class="mt-20">
+        <a href="index3.html" style="text-decoration: none;">
+            <button class="btn btn-success" style="font-size: 1.5rem; padding: 20px 60px;">Pedir Domicilio
+                Ahora</button>
+        </a>
+    </div>
+
+    <br>
+
+    <main>
+        <div style="text-align: left; margin-left: 10%;">
+            <img src="imagenes pizza/DOMICILIIO.png" alt="150X150" width="150" height="150">
+            <p>Domicilio Gratis los fines de semana</p>
+        </div>
+    </main>
+    <br>
+
+
+
+    <br>
+    <footer>
+        <div class="caja">
+            <center>REDES</center>
+            <p>Siguenos en:</p>
+            <a href="https://www.instagram.com/pizzeria_malaga/" target="_blank">Faceboock</a>
+            <br>
+            <a href="https://www.instagram.com/pizzeria_malaga/" target="_blank">Instagram</a>
+
+            <br>
+        </div>
+    </footer>
+
+</body>
+
+
+
+<script>
+    function calcularTotal() {
+        const inputs = document.querySelectorAll('.cantidad-pizza');
+        const precios = [23000, 27000, 29000]; // Precios respectivos de cada pizza
+        let totalCuenta = 0;
+
+        inputs.forEach((input, index) => {
+            const cantidad = parseInt(input.value) || 0;
+            totalCuenta += cantidad * precios[index];
+        });
+
+        const totalFormateado = totalCuenta.toLocaleString('es-CO');
+        document.getElementById('total-valor').innerText = totalFormateado;
+
+        // Guardar el total para usarlo en la página de domicilio
+        localStorage.setItem('totalPedido', totalFormateado);
+    }
+</script>
+<script src="Valores_n1.js"></script>
+</body>
+
+</html>

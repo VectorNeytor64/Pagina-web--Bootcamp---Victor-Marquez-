@@ -1,0 +1,120 @@
+body {
+    padding: 0;
+    margin: 0;
+    color: white;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* Clases de Utilidad */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-40 {
+    margin-bottom: 40px;
+}
+
+/* Contenedores Principales */
+.main-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 25px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilos de Pizza Item */
+.pizza-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.pizza-item:hover {
+    transform: scale(1.02);
+}
+
+.pizza-img {
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    object-fit: cover;
+}
+
+.pizza-info {
+    text-align: left;
+    margin-left: 25px;
+    flex: 1;
+}
+
+.price-tag {
+    font-weight: bold;
+    color: #00f7ff;
+    font-size: 1.2rem;
+    display: block;
+    margin: 5px 0;
+}
+
+.cantidad-pizza {
+    width: 70px;
+    padding: 8px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1.1rem;
+    text-align: center;
+    background: white;
+    color: #333;
+}
+
+/* Botones Globales */
+.btn {
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    background-color: #ff5733;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #e64a19;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(230, 74, 25, 0.4);
+}
+
+.btn-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
+footer {
+    padding: 50px 0;
+    background-color: #1a1a1a;
+    color: #888;
+}
